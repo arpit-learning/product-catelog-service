@@ -21,8 +21,19 @@ public class ProductController {
   private IProductService productService;
 
   @GetMapping
-  public List<ProductResponseDTO> getAllProducts() {
-    return null;
+  public ResponseEntity<List<ProductResponseDTO>> getAllProducts() {
+    List<Product> products = productService.getAll();
+
+    if (products != null && !products.isEmpty()) {
+      return new ResponseEntity<>(
+          products.stream().map(ProductMappers::getProductResponseDTO).toList(),
+          HttpStatus.OK
+      );
+    }
+    return new ResponseEntity<>(
+        null,
+        HttpStatus.NOT_FOUND
+    );
   }
 
   @GetMapping("/{id}")

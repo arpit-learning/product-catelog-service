@@ -25,6 +25,16 @@ public class FakeStoreProductService implements IProductService {
 
   @Override
   public List<Product> getAll () {
+    ResponseEntity<FakeStoreProductDTO[]> fakeStoreProductDTOResponseEntity = requestForEntity(
+        HttpMethod.GET,
+        "https://fakestoreapi.com/products",
+        null,
+        FakeStoreProductDTO[].class
+    );
+
+    if (isValidResponse(fakeStoreProductDTOResponseEntity)) {
+      return List.of(fakeStoreProductDTOResponseEntity.getBody()).stream().map(FakeStoreProductDTOMappers::getProduct).toList();
+    }
     return null;
   }
 
@@ -38,14 +48,15 @@ public class FakeStoreProductService implements IProductService {
         id
     );
 
-    return validateAndReturnResponse(fakeStoreProductDTOResponseEntity);
+    if (isValidResponse(fakeStoreProductDTOResponseEntity)) {
+      return FakeStoreProductDTOMappers.getProduct(fakeStoreProductDTOResponseEntity.getBody());
+    }
+    return null;
   }
 
   @Override
   public Product create (Product product) {
-    System.out.println(product.toString());
     FakeStoreProductDTO requestBody = FakeStoreProductDTOMappers.getFakeStoreProductDTO(product);
-    System.out.println(requestBody.toString());
     ResponseEntity<FakeStoreProductDTO> fakeStoreProductDTOResponseEntity = requestForEntity(
         HttpMethod.POST,
         "https://fakestoreapi.com/products",
@@ -53,9 +64,10 @@ public class FakeStoreProductService implements IProductService {
         FakeStoreProductDTO.class
     );
 
-    System.out.println(fakeStoreProductDTOResponseEntity.getBody().toString());
-
-    return validateAndReturnResponse(fakeStoreProductDTOResponseEntity);
+    if (isValidResponse(fakeStoreProductDTOResponseEntity)) {
+      return FakeStoreProductDTOMappers.getProduct(fakeStoreProductDTOResponseEntity.getBody());
+    }
+    return null;
   }
 
   @Override
@@ -69,7 +81,10 @@ public class FakeStoreProductService implements IProductService {
         id
     );
 
-    return validateAndReturnResponse(fakeStoreProductDTOResponseEntity);
+    if (isValidResponse(fakeStoreProductDTOResponseEntity)) {
+      return FakeStoreProductDTOMappers.getProduct(fakeStoreProductDTOResponseEntity.getBody());
+    }
+    return null;
   }
 
   @Override
@@ -83,7 +98,10 @@ public class FakeStoreProductService implements IProductService {
         id
     );
 
-    return validateAndReturnResponse(fakeStoreProductDTOResponseEntity);
+    if (isValidResponse(fakeStoreProductDTOResponseEntity)) {
+      return FakeStoreProductDTOMappers.getProduct(fakeStoreProductDTOResponseEntity.getBody());
+    }
+    return null;
   }
 
   @Override
@@ -91,13 +109,10 @@ public class FakeStoreProductService implements IProductService {
     return null;
   }
 
-  private Product validateAndReturnResponse(ResponseEntity<FakeStoreProductDTO> fakeStoreProductDTOResponseEntity) {
-    if (fakeStoreProductDTOResponseEntity.hasBody() &&
-        (fakeStoreProductDTOResponseEntity.getStatusCode().equals(HttpStatusCode.valueOf(200)) ||
-        fakeStoreProductDTOResponseEntity.getStatusCode().equals(HttpStatusCode.valueOf(201)))) {
-      return FakeStoreProductDTOMappers.getProduct(fakeStoreProductDTOResponseEntity.getBody());
-    }
-    return null;
+  private <T> Boolean isValidResponse(ResponseEntity<T> responseEntity) {
+    return responseEntity.hasBody() &&
+        (responseEntity.getStatusCode().equals(HttpStatusCode.valueOf(200)) ||
+            responseEntity.getStatusCode().equals(HttpStatusCode.valueOf(201)));
   }
 
   private <T> ResponseEntity<T> requestForEntity(HttpMethod httpMethod, String url, @Nullable Object request, Class<T> responseType, Object... uriVariables) throws RestClientException {
