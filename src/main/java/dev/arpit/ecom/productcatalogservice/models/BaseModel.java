@@ -13,4 +13,13 @@ public abstract class BaseModel {
   private LocalDateTime created_at;
   private LocalDateTime updated_at;
   private State state;
+
+  public BaseModel(String name) {
+    this.name = name;
+  }
+
+  public BaseModel(Long id, String name) {
+    this.id = id;
+    this.name = name;
+  }
 }

@@ -6,9 +6,9 @@ import lombok.Setter;
 @Getter
 @Setter
 public class CategoryProductResponseDTO {
+  private Long id;
   private String name;
   private String description;
   private String imageUrl;
   private Double price;
-  private Double discount;
 }

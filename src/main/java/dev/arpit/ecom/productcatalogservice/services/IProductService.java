@@ -5,9 +5,10 @@ import dev.arpit.ecom.productcatalogservice.models.Product;
 import java.util.List;
 
 public interface IProductService {
-  List<Product> getAllProducts();
-  Product getProductById(Long id);
-  Product createProduct(Product product);
-  Product updateProduct(Long id, Product product);
-  Product patchProduct(Long id, Product product);
+  List<Product> getAll();
+  Product getById(Long id);
+  Product create(Product product);
+  Product update(Long id, Product product);
+  Product patch(Long id, Product product);
+  Product delete(Long id);
 }
