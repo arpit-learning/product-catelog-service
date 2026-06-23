@@ -1,7 +1,7 @@
 package dev.arpit.ecom.productcatalogservice.services;
 
 import dev.arpit.ecom.productcatalogservice.exceptions.BaseException;
-import dev.arpit.ecom.productcatalogservice.exceptions.ErrorCode;
+import dev.arpit.ecom.productcatalogservice.exceptions.CategoryDoesNotExistsException;
 import dev.arpit.ecom.productcatalogservice.exceptions.ProductAlreadyExistsException;
 import dev.arpit.ecom.productcatalogservice.exceptions.ProductDoesNotExistsException;
 import dev.arpit.ecom.productcatalogservice.models.Category;
@@ -14,7 +14,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Service;
 
-import javax.xml.crypto.Data;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
@@ -48,7 +47,9 @@ public class StorageProductService implements IProductService {
     }
 
     Category category = product.getCategory();
-    if (categoryService.findById(category.getId()) == null) {
+    try {
+      categoryService.findById(category.getId());
+    } catch (CategoryDoesNotExistsException e) {
       product.setCategory(categoryService.save(category));
     }
 

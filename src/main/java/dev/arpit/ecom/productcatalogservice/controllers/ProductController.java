@@ -82,30 +82,18 @@ public class ProductController {
 
     Product product = productService.getById(id);
 
-    if (product != null) {
-      ResponseMetaDto responseMetaDto = new ResponseMetaDto();
-      responseMetaDto.setErrorCode(ErrorCode.SUCCESS);
-      responseMetaDto.setMessage("Product fetched with id " + product.getId());
-      responseMetaDto.setDisplayMessage("Product fetched successfully");
-      responseDto.setMeta(responseMetaDto);
-      responseDto.setData(ProductMappers.getProductResponseDTO(product));
-
-      return new ResponseEntity<>(
-          responseDto,
-          HttpStatus.OK
-      );
-    }
-
     ResponseMetaDto responseMetaDto = new ResponseMetaDto();
-    responseMetaDto.setErrorCode(ErrorCode.FAILURE);
-    responseMetaDto.setMessage("Product is null");
-    responseMetaDto.setDisplayMessage("Product is null");
+    responseMetaDto.setErrorCode(ErrorCode.SUCCESS);
+    responseMetaDto.setMessage("Product fetched with id " + product.getId());
+    responseMetaDto.setDisplayMessage("Product fetched successfully");
     responseDto.setMeta(responseMetaDto);
+    responseDto.setData(ProductMappers.getProductResponseDTO(product));
 
     return new ResponseEntity<>(
         responseDto,
-        HttpStatus.NOT_FOUND
+        HttpStatus.OK
     );
+
   }
 
   @PostMapping
