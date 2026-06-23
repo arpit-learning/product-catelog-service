@@ -1,16 +1,16 @@
 package dev.arpit.ecom.productcatalogservice.mappers;
 
 import dev.arpit.ecom.productcatalogservice.models.Category;
+import lombok.NonNull;
 
 public class FakeStoreCategoryDTOMappers {
-  public static Category getCategory(String categoryName) {
-    return new Category(categoryName, null);
+  public static @NonNull Category getCategory(@NonNull String categoryName) {
+    Category category = new Category();
+    category.setName(categoryName);
+    return category;
   }
 
-  public static String getFakeStoreCategoryDTO(Category category) {
-    if (category != null) {
-      return category.getName();
-    }
-    return null;
+  public static @NonNull String getFakeStoreCategoryDTO(@NonNull Category category) {
+    return category.getName();
   }
 }

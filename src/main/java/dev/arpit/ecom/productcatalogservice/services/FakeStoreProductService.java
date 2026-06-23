@@ -1,9 +1,12 @@
 package dev.arpit.ecom.productcatalogservice.services;
 
 import dev.arpit.ecom.productcatalogservice.dtos.FakeStoreProductDTO;
+import dev.arpit.ecom.productcatalogservice.exceptions.*;
 import dev.arpit.ecom.productcatalogservice.mappers.FakeStoreProductDTOMappers;
 import dev.arpit.ecom.productcatalogservice.models.Product;
+import lombok.NonNull;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.boot.web.client.RestTemplateBuilder;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.HttpStatusCode;
@@ -16,15 +19,17 @@ import org.springframework.web.client.RestClientException;
 import org.springframework.web.client.RestTemplate;
 
 import java.util.List;
+import java.util.stream.Stream;
 
-@Service
+@Qualifier("fake_store")
+@Service("fake_store_product_service")
 public class FakeStoreProductService implements IProductService {
 
   @Autowired
   private RestTemplateBuilder restTemplateBuilder;
 
   @Override
-  public List<Product> getAll () {
+  public @NonNull List<Product> getAll () {
     ResponseEntity<FakeStoreProductDTO[]> fakeStoreProductDTOResponseEntity = requestForEntity(
         HttpMethod.GET,
         "https://fakestoreapi.com/products",
@@ -33,13 +38,21 @@ public class FakeStoreProductService implements IProductService {
     );
 
     if (isValidResponse(fakeStoreProductDTOResponseEntity)) {
-      return List.of(fakeStoreProductDTOResponseEntity.getBody()).stream().map(FakeStoreProductDTOMappers::getProduct).toList();
+      FakeStoreProductDTO[] fakeStoreProductDTOs = fakeStoreProductDTOResponseEntity.getBody();
+      if (fakeStoreProductDTOs == null) {
+        return List.of();
+      }
+
+      return Stream.of(fakeStoreProductDTOs)
+          .map(FakeStoreProductDTOMappers::getProduct)
+          .toList();
     }
-    return null;
+
+    return List.of();
   }
 
   @Override
-  public Product getById (Long id) {
+  public @NonNull Product getById (@NonNull Long id) throws BaseException {
     ResponseEntity<FakeStoreProductDTO> fakeStoreProductDTOResponseEntity = requestForEntity(
         HttpMethod.GET,
         "https://fakestoreapi.com/products/{id}",
@@ -49,13 +62,19 @@ public class FakeStoreProductService implements IProductService {
     );
 
     if (isValidResponse(fakeStoreProductDTOResponseEntity)) {
-      return FakeStoreProductDTOMappers.getProduct(fakeStoreProductDTOResponseEntity.getBody());
+      FakeStoreProductDTO fakeStoreProductDTO = fakeStoreProductDTOResponseEntity.getBody();
+      if (fakeStoreProductDTO == null) {
+        throw new ProductDoesNotExistsException(id);
+      }
+
+      return FakeStoreProductDTOMappers.getProduct(fakeStoreProductDTO);
     }
-    return null;
+
+    throw new ProductDoesNotExistsException(id);
   }
 
   @Override
-  public Product create (Product product) {
+  public @NonNull Product create (@NonNull Product product) throws BaseException {
     FakeStoreProductDTO requestBody = FakeStoreProductDTOMappers.getFakeStoreProductDTO(product);
     ResponseEntity<FakeStoreProductDTO> fakeStoreProductDTOResponseEntity = requestForEntity(
         HttpMethod.POST,
@@ -65,13 +84,19 @@ public class FakeStoreProductService implements IProductService {
     );
 
     if (isValidResponse(fakeStoreProductDTOResponseEntity)) {
-      return FakeStoreProductDTOMappers.getProduct(fakeStoreProductDTOResponseEntity.getBody());
+      FakeStoreProductDTO fakeStoreProductDTO = fakeStoreProductDTOResponseEntity.getBody();
+      if (fakeStoreProductDTO == null) {
+        throw new CannotCreateProductException(product.getId());
+      }
+
+      return FakeStoreProductDTOMappers.getProduct(fakeStoreProductDTO);
     }
-    return null;
+
+    throw new CannotCreateProductException(product.getId());
   }
 
   @Override
-  public Product update (Long id, Product product) {
+  public @NonNull Product update (@NonNull Long id, @NonNull Product product) throws BaseException {
     FakeStoreProductDTO requestBody = FakeStoreProductDTOMappers.getFakeStoreProductDTO(product);
     ResponseEntity<FakeStoreProductDTO> fakeStoreProductDTOResponseEntity = requestForEntity(
         HttpMethod.PUT,
@@ -82,13 +107,19 @@ public class FakeStoreProductService implements IProductService {
     );
 
     if (isValidResponse(fakeStoreProductDTOResponseEntity)) {
-      return FakeStoreProductDTOMappers.getProduct(fakeStoreProductDTOResponseEntity.getBody());
+      FakeStoreProductDTO fakeStoreProductDTO = fakeStoreProductDTOResponseEntity.getBody();
+      if (fakeStoreProductDTO == null) {
+        throw new CannotUpdateProductException(product.getId());
+      }
+
+      return FakeStoreProductDTOMappers.getProduct(fakeStoreProductDTO);
     }
-    return null;
+
+    throw new CannotUpdateProductException(product.getId());
   }
 
   @Override
-  public Product patch (Long id, Product product) {
+  public @NonNull Product patch (@NonNull Long id, @NonNull Product product) throws BaseException {
     FakeStoreProductDTO requestBody = FakeStoreProductDTOMappers.getFakeStoreProductDTO(product);
     ResponseEntity<FakeStoreProductDTO> fakeStoreProductDTOResponseEntity = requestForEntity(
         HttpMethod.PATCH,
@@ -99,14 +130,37 @@ public class FakeStoreProductService implements IProductService {
     );
 
     if (isValidResponse(fakeStoreProductDTOResponseEntity)) {
-      return FakeStoreProductDTOMappers.getProduct(fakeStoreProductDTOResponseEntity.getBody());
+      FakeStoreProductDTO fakeStoreProductDTO = fakeStoreProductDTOResponseEntity.getBody();
+      if (fakeStoreProductDTO == null) {
+        throw new CannotPatchProductException(product.getId());
+      }
+
+      return FakeStoreProductDTOMappers.getProduct(fakeStoreProductDTO);
     }
-    return null;
+
+    throw new CannotPatchProductException(product.getId());
   }
 
   @Override
-  public Product delete (Long id) {
-    return null;
+  public @NonNull Product delete (@NonNull Long id) throws BaseException {
+    ResponseEntity<FakeStoreProductDTO> fakeStoreProductDTOResponseEntity = requestForEntity(
+        HttpMethod.DELETE,
+        "https://fakestoreapi.com/products/{id}",
+        null,
+        FakeStoreProductDTO.class,
+        id
+    );
+
+    if (isValidResponse(fakeStoreProductDTOResponseEntity)) {
+      FakeStoreProductDTO fakeStoreProductDTO = fakeStoreProductDTOResponseEntity.getBody();
+      if (fakeStoreProductDTO == null) {
+        throw new CannotDeleteProductException(id);
+      }
+
+      return FakeStoreProductDTOMappers.getProduct(fakeStoreProductDTO);
+    }
+
+    throw new CannotDeleteProductException(id);
   }
 
   private <T> Boolean isValidResponse(ResponseEntity<T> responseEntity) {
