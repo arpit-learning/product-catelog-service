@@ -10,6 +10,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.Optional;
+import java.util.UUID;
 
 @Service
 public class StorageCategoryService implements ICategoryService {
@@ -17,12 +18,12 @@ public class StorageCategoryService implements ICategoryService {
   private CategoryRepository categoryRepository;
 
   @Override
-  public @NonNull Category findById (@NonNull Long id) throws BaseException {
+  public @NonNull Category findById (@NonNull UUID id) throws BaseException {
     return categoryRepository.findById(id).orElseThrow(() -> new CategoryDoesNotExistsException(id));
   }
 
   @Override
-  public @NonNull Category save(@NonNull Category category) throws BaseException {
+  public @NonNull Category create(@NonNull Category category) throws BaseException {
     Optional<Category> categoryOptional = categoryRepository.findById(category.getId());
 
     if (categoryOptional.isPresent()) {

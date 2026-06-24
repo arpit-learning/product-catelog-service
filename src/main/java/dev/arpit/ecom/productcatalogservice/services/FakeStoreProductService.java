@@ -19,12 +19,12 @@ import org.springframework.web.client.RestClientException;
 import org.springframework.web.client.RestTemplate;
 
 import java.util.List;
+import java.util.UUID;
 import java.util.stream.Stream;
 
 @Qualifier("fake_store")
 @Service("fake_store_product_service")
 public class FakeStoreProductService implements IProductService {
-
   @Autowired
   private RestTemplateBuilder restTemplateBuilder;
 
@@ -52,7 +52,7 @@ public class FakeStoreProductService implements IProductService {
   }
 
   @Override
-  public @NonNull Product getById (@NonNull Long id) throws BaseException {
+  public @NonNull Product getById (@NonNull UUID id) throws BaseException {
     ResponseEntity<FakeStoreProductDTO> fakeStoreProductDTOResponseEntity = requestForEntity(
         HttpMethod.GET,
         "https://fakestoreapi.com/products/{id}",
@@ -96,7 +96,7 @@ public class FakeStoreProductService implements IProductService {
   }
 
   @Override
-  public @NonNull Product update (@NonNull Long id, @NonNull Product product) throws BaseException {
+  public @NonNull Product update (@NonNull UUID id, @NonNull Product product) throws BaseException {
     FakeStoreProductDTO requestBody = FakeStoreProductDTOMappers.getFakeStoreProductDTO(product);
     ResponseEntity<FakeStoreProductDTO> fakeStoreProductDTOResponseEntity = requestForEntity(
         HttpMethod.PUT,
@@ -119,7 +119,7 @@ public class FakeStoreProductService implements IProductService {
   }
 
   @Override
-  public @NonNull Product patch (@NonNull Long id, @NonNull Product product) throws BaseException {
+  public @NonNull Product patch (@NonNull UUID id, @NonNull Product product) throws BaseException {
     FakeStoreProductDTO requestBody = FakeStoreProductDTOMappers.getFakeStoreProductDTO(product);
     ResponseEntity<FakeStoreProductDTO> fakeStoreProductDTOResponseEntity = requestForEntity(
         HttpMethod.PATCH,
@@ -142,7 +142,7 @@ public class FakeStoreProductService implements IProductService {
   }
 
   @Override
-  public @NonNull Product delete (@NonNull Long id) throws BaseException {
+  public @NonNull Product delete (@NonNull UUID id) throws BaseException {
     ResponseEntity<FakeStoreProductDTO> fakeStoreProductDTOResponseEntity = requestForEntity(
         HttpMethod.DELETE,
         "https://fakestoreapi.com/products/{id}",

@@ -7,11 +7,12 @@ import org.springframework.stereotype.Repository;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 
 @Repository
-public interface ProductRepository extends JpaRepository<Product, Long> {
+public interface ProductRepository extends JpaRepository<Product, UUID> {
   @NonNull List<Product> findAll ();
-  @NonNull Optional<Product> findById (@NonNull Long id);
+  @NonNull Optional<Product> findById (@NonNull UUID id);
   @NonNull Product save (@NonNull Product product);
-  void deleteById (@NonNull Long id);
+  void deleteById (@NonNull UUID id);
 }

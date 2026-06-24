@@ -16,7 +16,6 @@ public class CategoryMappers {
 
   public static @NonNull Category getCategory(@NonNull ProductCategoryRequestDTO categoryRequestDTO) {
     Category category = new Category();
-    category.setId(categoryRequestDTO.getId());
     category.setName(categoryRequestDTO.getName());
     category.setDescription(categoryRequestDTO.getDescription());
     return category;

@@ -17,6 +17,7 @@ import org.springframework.stereotype.Service;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 
 @Qualifier("storage")
 @Service("storage_product_service")
@@ -33,13 +34,14 @@ public class StorageProductService implements IProductService {
   }
 
   @Override
-  public @NonNull Product getById (@NonNull Long id) throws BaseException {
+  public @NonNull Product getById (@NonNull UUID id) throws BaseException {
     return productRepository.findById(id).orElseThrow(() -> new ProductDoesNotExistsException(id));
   }
 
   @Override
   @Transactional
   public @NonNull Product create (@NonNull Product product) throws BaseException {
+    product.setId(IProductService.generateId());
     Optional<Product> optionalProduct = productRepository.findById(product.getId());
 
     if (optionalProduct.isPresent()) {
@@ -48,16 +50,17 @@ public class StorageProductService implements IProductService {
 
     Category category = product.getCategory();
     try {
+      category.setId(ICategoryService.generateId());
       categoryService.findById(category.getId());
     } catch (CategoryDoesNotExistsException e) {
-      product.setCategory(categoryService.save(category));
+      product.setCategory(categoryService.create(category));
     }
 
     return productRepository.save(product);
   }
 
   @Override
-  public @NonNull Product update (@NonNull Long id, @NonNull Product product) throws BaseException {
+  public @NonNull Product update (@NonNull UUID id, @NonNull Product product) throws BaseException {
     Optional<Product> optionalProduct = productRepository.findById(product.getId());
 
     if (optionalProduct.isEmpty()) {
@@ -68,7 +71,7 @@ public class StorageProductService implements IProductService {
   }
 
   @Override
-  public @NonNull Product patch (@NonNull Long id, @NonNull Product product) throws BaseException {
+  public @NonNull Product patch (@NonNull UUID id, @NonNull Product product) throws BaseException {
     Optional<Product> optionalProduct = productRepository.findById(product.getId());
 
     if (optionalProduct.isEmpty()) {
@@ -79,7 +82,7 @@ public class StorageProductService implements IProductService {
   }
 
   @Override
-  public @NonNull Product delete (@NonNull Long id) throws BaseException {
+  public @NonNull Product delete (@NonNull UUID id) throws BaseException {
     Optional<Product> optionalProduct = productRepository.findById(id);
 
     if (optionalProduct.isEmpty()) {

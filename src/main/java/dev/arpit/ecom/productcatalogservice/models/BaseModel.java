@@ -1,23 +1,21 @@
 package dev.arpit.ecom.productcatalogservice.models;
 
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.MappedSuperclass;
+import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
 
 import java.time.LocalDateTime;
+import java.util.UUID;
 
 @Getter
 @Setter
 @MappedSuperclass
 public abstract class BaseModel {
   @Id()
-  @GeneratedValue(strategy=GenerationType.IDENTITY)
-  private Long id;
+  private UUID id;
   private String name;
   private LocalDateTime createdAt;
   private LocalDateTime updatedAt;
+  @Enumerated(EnumType.STRING)
   private State state;
 }

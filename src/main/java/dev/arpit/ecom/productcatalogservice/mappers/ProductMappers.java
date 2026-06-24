@@ -23,7 +23,6 @@ public class ProductMappers {
   public static @NonNull Product getProduct(@NonNull ProductRequestDTO productRequestDTO) {
     Product product = new Product();
     Category category = CategoryMappers.getCategory(productRequestDTO.getCategory());
-    product.setId(productRequestDTO.getId());
     product.setName(productRequestDTO.getName());
     product.setDescription(productRequestDTO.getDescription());
     product.setPrice(productRequestDTO.getPrice());

@@ -17,6 +17,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.UUID;
 
 @RestController
 @RequestMapping("/products")
@@ -47,7 +48,7 @@ public class ProductController {
 
     ResponseMetaDto responseMetaDto = new ResponseMetaDto();
     responseMetaDto.setErrorCode(ErrorCode.SUCCESS);
-    responseMetaDto.setMessage("Products successfully fetched with size being" + products.size());
+    responseMetaDto.setMessage("Products successfully fetched with size being " + products.size());
     responseMetaDto.setDisplayMessage("Products Successfully fetched");
     responseDto.setMeta(responseMetaDto);
     responseDto.setData(
@@ -64,10 +65,10 @@ public class ProductController {
   }
 
   @GetMapping("/{id}")
-  public ResponseEntity<ResponseDto<ProductResponseDTO>> getProductById(@PathVariable("id") Long id) throws BaseException {
+  public ResponseEntity<ResponseDto<ProductResponseDTO>> getProductById(@PathVariable("id") UUID id) throws BaseException {
     ResponseDto<ProductResponseDTO> responseDto = new ResponseDto<>();
 
-    if (id == null || id <= 0L) {
+    if (id == null) {
       ResponseMetaDto responseMetaDto = new ResponseMetaDto();
       responseMetaDto.setErrorCode(ErrorCode.FAILURE);
       responseMetaDto.setMessage("id cannot be null or zero");
@@ -117,10 +118,11 @@ public class ProductController {
   }
 
   @PutMapping("/{id}")
-  public ResponseEntity<ResponseDto<ProductResponseDTO>> updateProduct(@PathVariable("id") Long id, @RequestBody ProductRequestDTO productRequestDTO)  throws BaseException{
+  public ResponseEntity<ResponseDto<ProductResponseDTO>> updateProduct(@PathVariable("id") UUID id, @RequestBody ProductRequestDTO productRequestDTO)  throws BaseException{
     ResponseDto<ProductResponseDTO> responseDto = new ResponseDto<>();
 
-    if (id == null || id <= 0L) {
+    if (id == null
+    ) {
       ResponseMetaDto responseMetaDto = new ResponseMetaDto();
       responseMetaDto.setErrorCode(ErrorCode.FAILURE);
       responseMetaDto.setMessage("id cannot be null or zero");
@@ -151,10 +153,10 @@ public class ProductController {
   }
 
   @PatchMapping("/{id}")
-  public ResponseEntity<ResponseDto<ProductResponseDTO>> patchProduct(@PathVariable("id") Long id, @RequestBody ProductRequestDTO productRequestDTO) throws BaseException {
+  public ResponseEntity<ResponseDto<ProductResponseDTO>> patchProduct(@PathVariable("id") UUID id, @RequestBody ProductRequestDTO productRequestDTO) throws BaseException {
     ResponseDto<ProductResponseDTO> responseDto = new ResponseDto<>();
 
-    if (id == null || id <= 0L) {
+    if (id == null) {
       ResponseMetaDto responseMetaDto = new ResponseMetaDto();
       responseMetaDto.setErrorCode(ErrorCode.FAILURE);
       responseMetaDto.setMessage("id cannot be null or zero");
@@ -184,7 +186,7 @@ public class ProductController {
   }
 
   @DeleteMapping("/{id}")
-  public ResponseEntity<ResponseDto<ProductResponseDTO>> deleteProduct(@PathVariable("id") Long id) throws BaseException {
+  public ResponseEntity<ResponseDto<ProductResponseDTO>> deleteProduct(@PathVariable("id") UUID id) throws BaseException {
     ResponseDto<ProductResponseDTO> responseDto = new ResponseDto<>();
     Product product = productService.delete(id);
 
