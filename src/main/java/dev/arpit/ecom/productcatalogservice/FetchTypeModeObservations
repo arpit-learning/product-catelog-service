@@ -1,0 +1,19 @@
+FetchType        FetchMode          Result
+
+LAZY             SELECT             Asked For Products - Queries - 2 select queries
+                                    Not Asked For Products - Queries - 1 select query
+
+EAGER            SELECT             Asked For Products - Queries - 2 select queries (OVERRIDEN)
+                                    Not Asked For Products - Queries - 2 select queries (OVERRIDEN)
+
+LAZY             JOIN               Asked For Products - Queries - 1 join query (OVERRIDEN)
+                                    Not Asked For Products - Queries - 1 join query (OVERRIDEN)
+
+EAGER            JOIN               Asked For Products - Queries - 1 join query
+                                    Not Asked For Products - Queries - 1 join query
+
+LAZY             SUBSELECT          Asked For Products - Queries - 2 select queries
+                                    Not Asked For Products - Queries - 1 select query
+
+EAGER            SUBSELECT          Asked For Products - Queries - 2 select queries
+                                    Not Asked For Products - Queries - 2 select queries

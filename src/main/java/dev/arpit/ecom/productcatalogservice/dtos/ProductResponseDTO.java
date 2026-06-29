@@ -14,4 +14,5 @@ public class ProductResponseDTO {
   private String imageUrl;
   private Double price;
   private ProductCategoryResponseDTO category;
+  private String state;
 }

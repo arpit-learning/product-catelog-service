@@ -6,8 +6,8 @@ import lombok.*;
 @Getter
 @Setter
 @NoArgsConstructor
-public class ResponseMetaDto {
+public class ResponseMetaDTO {
   private ErrorCode errorCode;
-  private String message;
-  private String displayMessage;
+  private Message message;
+  private DisplayMessage displayMessage;
 }

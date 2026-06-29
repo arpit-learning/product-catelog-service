@@ -5,12 +5,15 @@ import dev.arpit.ecom.productcatalogservice.exceptions.BaseException;
 import dev.arpit.ecom.productcatalogservice.models.Category;
 import lombok.NonNull;
 
+import java.util.List;
 import java.util.UUID;
 
 public interface ICategoryService {
-  @NonNull Category findById(@NonNull UUID id) throws BaseException;
-  @NonNull Category create(@NonNull Category category) throws BaseException;
-  static UUID generateId() {
+  @NonNull
+  List<Category> getAll ();
+  @NonNull Category getById (@NonNull UUID id) throws BaseException;
+  @NonNull Category create (@NonNull Category category) throws BaseException;
+  static UUID generateId () {
     return UuidCreator.getTimeOrderedEpoch();
   }
 }

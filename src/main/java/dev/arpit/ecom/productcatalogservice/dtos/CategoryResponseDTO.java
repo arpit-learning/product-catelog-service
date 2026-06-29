@@ -13,4 +13,5 @@ public class CategoryResponseDTO {
   private String name;
   private String description;
   private List<CategoryProductResponseDTO> products;
+  private String state;
 }

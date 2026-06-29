@@ -9,13 +9,13 @@ import java.util.List;
 import java.util.UUID;
 
 public interface IProductService {
-  @NonNull List<Product> getAll();
-  @NonNull Product getById(@NonNull UUID id) throws BaseException;
-  @NonNull Product create(@NonNull Product product) throws BaseException;
-  @NonNull Product update(@NonNull UUID id, @NonNull Product product) throws BaseException;
-  @NonNull Product patch(@NonNull UUID id, @NonNull Product product) throws BaseException;
-  @NonNull Product delete(@NonNull UUID id) throws BaseException;
-  static UUID generateId() {
+  @NonNull List<Product> getAll ();
+  @NonNull Product getById (@NonNull UUID id) throws BaseException;
+  @NonNull Product create (@NonNull Product product) throws BaseException;
+  @NonNull Product update (@NonNull UUID id, @NonNull Product product) throws BaseException;
+  @NonNull Product patch (@NonNull UUID id, @NonNull Product product) throws BaseException;
+  @NonNull Product delete (@NonNull UUID id) throws BaseException;
+  static UUID generateId () {
     return UuidCreator.getTimeOrderedEpoch();
   }
 }

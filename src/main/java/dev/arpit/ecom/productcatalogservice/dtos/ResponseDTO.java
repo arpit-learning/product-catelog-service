@@ -5,7 +5,7 @@ import lombok.*;
 @Getter
 @Setter
 @NoArgsConstructor
-public class ResponseDto <T> {
+public class ResponseDTO<T> {
   private T data;
-  private ResponseMetaDto meta;
+  private ResponseMetaDTO meta;
 }

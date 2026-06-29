@@ -51,7 +51,7 @@ public class StorageProductService implements IProductService {
     Category category = product.getCategory();
     try {
       category.setId(ICategoryService.generateId());
-      categoryService.findById(category.getId());
+      categoryService.getById(category.getId());
     } catch (CategoryDoesNotExistsException e) {
       product.setCategory(categoryService.create(category));
     }

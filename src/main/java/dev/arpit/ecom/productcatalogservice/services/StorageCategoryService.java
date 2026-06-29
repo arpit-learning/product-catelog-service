@@ -9,6 +9,7 @@ import lombok.NonNull;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -18,7 +19,12 @@ public class StorageCategoryService implements ICategoryService {
   private CategoryRepository categoryRepository;
 
   @Override
-  public @NonNull Category findById (@NonNull UUID id) throws BaseException {
+  public @NonNull List<Category> getAll () {
+    return categoryRepository.findAll();
+  }
+
+  @Override
+  public @NonNull Category getById (@NonNull UUID id) throws BaseException {
     return categoryRepository.findById(id).orElseThrow(() -> new CategoryDoesNotExistsException(id));
   }
 

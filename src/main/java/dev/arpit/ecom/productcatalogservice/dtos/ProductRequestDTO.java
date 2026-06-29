@@ -11,4 +11,5 @@ public class ProductRequestDTO {
   private String imageUrl;
   private Double price;
   private ProductCategoryRequestDTO category;
+  private String state;
 }

@@ -1,7 +1,7 @@
 package dev.arpit.ecom.productcatalogservice.controllers;
 
-import dev.arpit.ecom.productcatalogservice.dtos.ResponseDto;
-import dev.arpit.ecom.productcatalogservice.dtos.ResponseMetaDto;
+import dev.arpit.ecom.productcatalogservice.dtos.ResponseDTO;
+import dev.arpit.ecom.productcatalogservice.dtos.ResponseMetaDTO;
 import dev.arpit.ecom.productcatalogservice.exceptions.BaseException;
 import dev.arpit.ecom.productcatalogservice.exceptions.ProductAlreadyExistsException;
 import dev.arpit.ecom.productcatalogservice.exceptions.ProductDoesNotExistsException;
@@ -16,17 +16,17 @@ public class ControllersAdvice {
   @ExceptionHandler({
       ProductDoesNotExistsException.class
   })
-  public <T> ResponseEntity<ResponseDto<T>> productDoesNotExistException(ProductDoesNotExistsException exception) {
-    ResponseMetaDto responseMetaDto = new ResponseMetaDto();
-    responseMetaDto.setErrorCode(exception.getErrorCode());
-    responseMetaDto.setMessage(exception.getMessage());
-    responseMetaDto.setDisplayMessage(exception.getDisplayMessage());
+  public <T> ResponseEntity<ResponseDTO<T>> productDoesNotExistException(ProductDoesNotExistsException exception) {
+    ResponseMetaDTO responseMetaDTO = new ResponseMetaDTO();
+    responseMetaDTO.setErrorCode(exception.getErrorCode());
+    responseMetaDTO.setMessage(exception.getMessageObj());
+    responseMetaDTO.setDisplayMessage(exception.getDisplayMessageObj());
 
-    ResponseDto<T> responseDto = new ResponseDto<>();
-    responseDto.setMeta(responseMetaDto);
+    ResponseDTO<T> responseDTO = new ResponseDTO<>();
+    responseDTO.setMeta(responseMetaDTO);
 
     return new ResponseEntity<>(
-        responseDto,
+        responseDTO,
         HttpStatus.NOT_FOUND
     );
   }
@@ -34,17 +34,17 @@ public class ControllersAdvice {
   @ExceptionHandler({
       ProductAlreadyExistsException.class
   })
-  public <T> ResponseEntity<ResponseDto<T>> productAlreadyExistsException(ProductAlreadyExistsException exception) {
-    ResponseMetaDto responseMetaDto = new ResponseMetaDto();
-    responseMetaDto.setErrorCode(exception.getErrorCode());
-    responseMetaDto.setMessage(exception.getMessage());
-    responseMetaDto.setDisplayMessage(exception.getDisplayMessage());
+  public <T> ResponseEntity<ResponseDTO<T>> productAlreadyExistsException(ProductAlreadyExistsException exception) {
+    ResponseMetaDTO responseMetaDTO = new ResponseMetaDTO();
+    responseMetaDTO.setErrorCode(exception.getErrorCode());
+    responseMetaDTO.setMessage(exception.getMessageObj());
+    responseMetaDTO.setDisplayMessage(exception.getDisplayMessageObj());
 
-    ResponseDto<T> responseDto = new ResponseDto<>();
-    responseDto.setMeta(responseMetaDto);
+    ResponseDTO<T> responseDTO = new ResponseDTO<>();
+    responseDTO.setMeta(responseMetaDTO);
 
     return new ResponseEntity<>(
-        responseDto,
+        responseDTO,
         HttpStatus.CONFLICT
     );
   }
@@ -52,17 +52,17 @@ public class ControllersAdvice {
   @ExceptionHandler({
       BaseException.class
   })
-  public <T> ResponseEntity<ResponseDto<T>> handleBaseException(BaseException exception) {
-    ResponseMetaDto responseMetaDto = new ResponseMetaDto();
-    responseMetaDto.setErrorCode(exception.getErrorCode());
-    responseMetaDto.setMessage(exception.getMessage());
-    responseMetaDto.setDisplayMessage(exception.getDisplayMessage());
+  public <T> ResponseEntity<ResponseDTO<T>> handleBaseException(BaseException exception) {
+    ResponseMetaDTO responseMetaDTO = new ResponseMetaDTO();
+    responseMetaDTO.setErrorCode(exception.getErrorCode());
+    responseMetaDTO.setMessage(exception.getMessageObj());
+    responseMetaDTO.setDisplayMessage(exception.getDisplayMessageObj());
 
-    ResponseDto<T> responseDto = new ResponseDto<>();
-    responseDto.setMeta(responseMetaDto);
+    ResponseDTO<T> responseDTO = new ResponseDTO<>();
+    responseDTO.setMeta(responseMetaDTO);
 
     return new ResponseEntity<>(
-        responseDto,
+        responseDTO,
         HttpStatus.BAD_REQUEST
     );
   }
