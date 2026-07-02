@@ -16,13 +16,13 @@ public class ControllersAdvice {
   @ExceptionHandler({
       ProductDoesNotExistsException.class
   })
-  public <T> ResponseEntity<ResponseDTO<T>> productDoesNotExistException(ProductDoesNotExistsException exception) {
+  public ResponseEntity<ResponseDTO<?>> productDoesNotExistException(ProductDoesNotExistsException exception) {
     ResponseMetaDTO responseMetaDTO = new ResponseMetaDTO();
     responseMetaDTO.setErrorCode(exception.getErrorCode());
     responseMetaDTO.setMessage(exception.getMessageObj());
     responseMetaDTO.setDisplayMessage(exception.getDisplayMessageObj());
 
-    ResponseDTO<T> responseDTO = new ResponseDTO<>();
+    ResponseDTO<?> responseDTO = new ResponseDTO<>();
     responseDTO.setMeta(responseMetaDTO);
 
     return new ResponseEntity<>(
@@ -34,13 +34,13 @@ public class ControllersAdvice {
   @ExceptionHandler({
       ProductAlreadyExistsException.class
   })
-  public <T> ResponseEntity<ResponseDTO<T>> productAlreadyExistsException(ProductAlreadyExistsException exception) {
+  public ResponseEntity<ResponseDTO<?>> productAlreadyExistsException(ProductAlreadyExistsException exception) {
     ResponseMetaDTO responseMetaDTO = new ResponseMetaDTO();
     responseMetaDTO.setErrorCode(exception.getErrorCode());
     responseMetaDTO.setMessage(exception.getMessageObj());
     responseMetaDTO.setDisplayMessage(exception.getDisplayMessageObj());
 
-    ResponseDTO<T> responseDTO = new ResponseDTO<>();
+    ResponseDTO<?> responseDTO = new ResponseDTO<>();
     responseDTO.setMeta(responseMetaDTO);
 
     return new ResponseEntity<>(
@@ -52,13 +52,13 @@ public class ControllersAdvice {
   @ExceptionHandler({
       BaseException.class
   })
-  public <T> ResponseEntity<ResponseDTO<T>> handleBaseException(BaseException exception) {
+  public ResponseEntity<ResponseDTO<?>> handleBaseException(BaseException exception) {
     ResponseMetaDTO responseMetaDTO = new ResponseMetaDTO();
     responseMetaDTO.setErrorCode(exception.getErrorCode());
     responseMetaDTO.setMessage(exception.getMessageObj());
     responseMetaDTO.setDisplayMessage(exception.getDisplayMessageObj());
 
-    ResponseDTO<T> responseDTO = new ResponseDTO<>();
+    ResponseDTO<?> responseDTO = new ResponseDTO<>();
     responseDTO.setMeta(responseMetaDTO);
 
     return new ResponseEntity<>(

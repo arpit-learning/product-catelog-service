@@ -39,7 +39,8 @@ public class FakeStoreProductService implements IProductService {
 
     if (isValidResponse(fakeStoreProductDTOResponseEntity)) {
       FakeStoreProductDTO[] fakeStoreProductDTOs = fakeStoreProductDTOResponseEntity.getBody();
-      if (fakeStoreProductDTOs == null) {
+
+      if (fakeStoreProductDTOs.length == 0) {
         return List.of();
       }
 
@@ -164,7 +165,7 @@ public class FakeStoreProductService implements IProductService {
   }
 
   private <T> Boolean isValidResponse(ResponseEntity<T> responseEntity) {
-    return responseEntity.hasBody() &&
+    return responseEntity.hasBody() && responseEntity.getBody() != null &&
         (responseEntity.getStatusCode().equals(HttpStatusCode.valueOf(200)) ||
             responseEntity.getStatusCode().equals(HttpStatusCode.valueOf(201)));
   }

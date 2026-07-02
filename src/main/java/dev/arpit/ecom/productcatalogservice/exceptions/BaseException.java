@@ -14,16 +14,23 @@ public class BaseException extends Exception {
   private ErrorCode errorCode;
 
   public BaseException (ErrorCode errorCode, Message message, DisplayMessage displayMessage) {
+    super(message != null ? message.getMessage() : null);
     this.messageObj = message;
     this.displayMessageObj = displayMessage;
     this.errorCode = errorCode;
   }
 
   public String getMessage() {
-    return this.messageObj.getMessage();
+    if (this.messageObj != null) {
+      return this.messageObj.getMessage();
+    }
+    return super.getMessage();
   }
 
   public String getDisplayMessage() {
-    return this.displayMessageObj.getMessage();
+    if (this.displayMessageObj != null) {
+      return this.displayMessageObj.getMessage();
+    }
+    return null;
   }
 }
