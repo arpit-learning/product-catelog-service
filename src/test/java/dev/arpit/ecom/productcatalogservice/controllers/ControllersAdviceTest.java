@@ -12,16 +12,17 @@ import dev.arpit.ecom.productcatalogservice.exceptions.ProductDoesNotExistsExcep
 import dev.arpit.ecom.productcatalogservice.exceptions.ErrorCode;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.context.SpringBootTest;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 
 import java.util.UUID;
 
-@SpringBootTest
+@ExtendWith(MockitoExtension.class)
 class ControllersAdviceTest {
-  @Autowired
+  @InjectMocks
   private ControllersAdvice advice;
 
   @AfterEach

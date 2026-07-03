@@ -38,13 +38,7 @@ public class FakeStoreProductService implements IProductService {
     );
 
     if (isValidResponse(fakeStoreProductDTOResponseEntity)) {
-      FakeStoreProductDTO[] fakeStoreProductDTOs = fakeStoreProductDTOResponseEntity.getBody();
-
-      if (fakeStoreProductDTOs.length == 0) {
-        return List.of();
-      }
-
-      return Stream.of(fakeStoreProductDTOs)
+      return Stream.of(fakeStoreProductDTOResponseEntity.getBody())
           .map(FakeStoreProductDTOMappers::getProduct)
           .toList();
     }
@@ -63,12 +57,7 @@ public class FakeStoreProductService implements IProductService {
     );
 
     if (isValidResponse(fakeStoreProductDTOResponseEntity)) {
-      FakeStoreProductDTO fakeStoreProductDTO = fakeStoreProductDTOResponseEntity.getBody();
-      if (fakeStoreProductDTO == null) {
-        throw new ProductDoesNotExistsException(id);
-      }
-
-      return FakeStoreProductDTOMappers.getProduct(fakeStoreProductDTO);
+      return FakeStoreProductDTOMappers.getProduct(fakeStoreProductDTOResponseEntity.getBody());
     }
 
     throw new ProductDoesNotExistsException(id);
@@ -85,12 +74,7 @@ public class FakeStoreProductService implements IProductService {
     );
 
     if (isValidResponse(fakeStoreProductDTOResponseEntity)) {
-      FakeStoreProductDTO fakeStoreProductDTO = fakeStoreProductDTOResponseEntity.getBody();
-      if (fakeStoreProductDTO == null) {
-        throw new CannotCreateProductException(product.getId());
-      }
-
-      return FakeStoreProductDTOMappers.getProduct(fakeStoreProductDTO);
+      return FakeStoreProductDTOMappers.getProduct(fakeStoreProductDTOResponseEntity.getBody());
     }
 
     throw new CannotCreateProductException(product.getId());
@@ -108,12 +92,7 @@ public class FakeStoreProductService implements IProductService {
     );
 
     if (isValidResponse(fakeStoreProductDTOResponseEntity)) {
-      FakeStoreProductDTO fakeStoreProductDTO = fakeStoreProductDTOResponseEntity.getBody();
-      if (fakeStoreProductDTO == null) {
-        throw new CannotUpdateProductException(product.getId());
-      }
-
-      return FakeStoreProductDTOMappers.getProduct(fakeStoreProductDTO);
+      return FakeStoreProductDTOMappers.getProduct(fakeStoreProductDTOResponseEntity.getBody());
     }
 
     throw new CannotUpdateProductException(product.getId());
@@ -131,12 +110,7 @@ public class FakeStoreProductService implements IProductService {
     );
 
     if (isValidResponse(fakeStoreProductDTOResponseEntity)) {
-      FakeStoreProductDTO fakeStoreProductDTO = fakeStoreProductDTOResponseEntity.getBody();
-      if (fakeStoreProductDTO == null) {
-        throw new CannotPatchProductException(product.getId());
-      }
-
-      return FakeStoreProductDTOMappers.getProduct(fakeStoreProductDTO);
+      return FakeStoreProductDTOMappers.getProduct(fakeStoreProductDTOResponseEntity.getBody());
     }
 
     throw new CannotPatchProductException(product.getId());
@@ -153,19 +127,14 @@ public class FakeStoreProductService implements IProductService {
     );
 
     if (isValidResponse(fakeStoreProductDTOResponseEntity)) {
-      FakeStoreProductDTO fakeStoreProductDTO = fakeStoreProductDTOResponseEntity.getBody();
-      if (fakeStoreProductDTO == null) {
-        throw new CannotDeleteProductException(id);
-      }
-
-      return FakeStoreProductDTOMappers.getProduct(fakeStoreProductDTO);
+      return FakeStoreProductDTOMappers.getProduct(fakeStoreProductDTOResponseEntity.getBody());
     }
 
     throw new CannotDeleteProductException(id);
   }
 
   private <T> Boolean isValidResponse(ResponseEntity<T> responseEntity) {
-    return responseEntity.hasBody() && responseEntity.getBody() != null &&
+    return responseEntity.hasBody() &&
         (responseEntity.getStatusCode().equals(HttpStatusCode.valueOf(200)) ||
             responseEntity.getStatusCode().equals(HttpStatusCode.valueOf(201)));
   }

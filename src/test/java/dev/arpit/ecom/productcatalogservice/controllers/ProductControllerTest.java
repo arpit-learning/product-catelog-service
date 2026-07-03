@@ -10,10 +10,10 @@ import dev.arpit.ecom.productcatalogservice.models.Product;
 import dev.arpit.ecom.productcatalogservice.models.State;
 import dev.arpit.ecom.productcatalogservice.services.IProductService;
 import org.junit.jupiter.api.Test;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.beans.factory.annotation.Qualifier;
-import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.test.mock.mockito.MockBean;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
@@ -28,15 +28,13 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.when;
 
-@SpringBootTest
+@ExtendWith(MockitoExtension.class)
 class ProductControllerTest {
 
-  @Autowired
+  @InjectMocks
   private ProductController productController;
 
-  // arrange
-  @MockBean
-  @Qualifier("storage")
+  @Mock
   private IProductService productService;
 
   @Test
